@@ -19,7 +19,7 @@ jobs:
 
   ai-eval:
     needs: test
-    if: github.event_name == 'pull_request' && secrets.GEMINI_API_KEY != ''
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,18 +30,24 @@ jobs:
         env:
           LLM_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: >
-          python3 evals/run_eval.py
-          --prompt v3
-          --min-schema-valid 95
-          --min-exact-match 70
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret not set; skipping live eval gate."
+            exit 0
+          fi
+          python3 evals/run_eval.py --prompt v3 --min-schema-valid 95 --min-exact-match 70
 
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.DEPLOY_HOOK_URL != ''
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Render / Railway deploy hook
         env:
           DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
-        run: curl -fsS -X POST "$DEPLOY_HOOK_URL"
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "DEPLOY_HOOK_URL secret not set; skipping deploy hook."
+            exit 0
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK_URL"
