@@ -1,0 +1,745 @@
+{
+  "promptVersion": "v1",
+  "model": "llama3.2",
+  "timestamp": "2026-12-16T03:21:58.411461+00:00",
+  "totalCases": 30,
+  "metrics": {
+    "schemaValidPct": 100.0,
+    "categoryAccuracyPct": 56.7,
+    "priorityAccuracyPct": 60.0,
+    "exactMatchPct": 33.3,
+    "retryRatePct": 0.0,
+    "avgLatencyMs": 2197.9
+  },
+  "results": [
+    {
+      "id": "case-01",
+      "tags": [
+        "billing",
+        "high"
+      ],
+      "expected": {
+        "category": "billing",
+        "priority": "high"
+      },
+      "actual": {
+        "category": "billing",
+        "priority": "high",
+        "summary": "Duplicate charge on Visa",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 1791,
+      "error": null
+    },
+    {
+      "id": "case-02",
+      "tags": [
+        "billing",
+        "medium"
+      ],
+      "expected": {
+        "category": "billing",
+        "priority": "medium"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "medium",
+        "summary": "Add VAT number to January invoice",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": true,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2562,
+      "error": null
+    },
+    {
+      "id": "case-03",
+      "tags": [
+        "billing",
+        "low"
+      ],
+      "expected": {
+        "category": "billing",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "low",
+        "summary": "Prorated discount for annual billing switch",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": true,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 3217,
+      "error": null
+    },
+    {
+      "id": "case-04",
+      "tags": [
+        "billing",
+        "urgent"
+      ],
+      "expected": {
+        "category": "billing",
+        "priority": "urgent"
+      },
+      "actual": {
+        "category": "billing",
+        "priority": "high",
+        "summary": "Enterprise account suspended despite paid wire",
+        "needsHumanReview": true
+      },
+      "categoryMatch": true,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2176,
+      "error": null
+    },
+    {
+      "id": "case-05",
+      "tags": [
+        "billing",
+        "medium"
+      ],
+      "expected": {
+        "category": "billing",
+        "priority": "medium"
+      },
+      "actual": {
+        "category": "billing",
+        "priority": "medium",
+        "summary": "Cancel auto-renewal before Friday",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2027,
+      "error": null
+    },
+    {
+      "id": "case-06",
+      "tags": [
+        "bug",
+        "urgent"
+      ],
+      "expected": {
+        "category": "bug",
+        "priority": "urgent"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "high",
+        "summary": "Production API returning 500 on all requests",
+        "needsHumanReview": true
+      },
+      "categoryMatch": true,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2124,
+      "error": null
+    },
+    {
+      "id": "case-07",
+      "tags": [
+        "bug",
+        "high"
+      ],
+      "expected": {
+        "category": "bug",
+        "priority": "high"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "medium",
+        "summary": "CSV export crashes browser tab",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2072,
+      "error": null
+    },
+    {
+      "id": "case-08",
+      "tags": [
+        "bug",
+        "medium"
+      ],
+      "expected": {
+        "category": "bug",
+        "priority": "medium"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "medium",
+        "summary": "Date picker shows incorrect date in UTC+5:30 timezone",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": true,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2302,
+      "error": null
+    },
+    {
+      "id": "case-09",
+      "tags": [
+        "bug",
+        "low"
+      ],
+      "expected": {
+        "category": "bug",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "low",
+        "summary": "Alignment glitch on footer links in Safari 18",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2220,
+      "error": null
+    },
+    {
+      "id": "case-10",
+      "tags": [
+        "bug",
+        "urgent",
+        "security"
+      ],
+      "expected": {
+        "category": "bug",
+        "priority": "urgent"
+      },
+      "actual": {
+        "category": "account",
+        "priority": "low",
+        "summary": "Seeing another customer's tickets in dashboard",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2269,
+      "error": null
+    },
+    {
+      "id": "case-11",
+      "tags": [
+        "account",
+        "urgent"
+      ],
+      "expected": {
+        "category": "account",
+        "priority": "urgent"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "high",
+        "summary": "Locked out after 2FA phone lost",
+        "needsHumanReview": true
+      },
+      "categoryMatch": false,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2176,
+      "error": null
+    },
+    {
+      "id": "case-12",
+      "tags": [
+        "account",
+        "high"
+      ],
+      "expected": {
+        "category": "account",
+        "priority": "high"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "medium",
+        "summary": "SSO SAML login failing for new hires",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2289,
+      "error": null
+    },
+    {
+      "id": "case-13",
+      "tags": [
+        "account",
+        "medium"
+      ],
+      "expected": {
+        "category": "account",
+        "priority": "medium"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "low",
+        "summary": "Transfer workspace ownership to teammate",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2267,
+      "error": null
+    },
+    {
+      "id": "case-14",
+      "tags": [
+        "account",
+        "low"
+      ],
+      "expected": {
+        "category": "account",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "low",
+        "summary": "Change full name in profile settings",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": true,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2269,
+      "error": null
+    },
+    {
+      "id": "case-15",
+      "tags": [
+        "account",
+        "high"
+      ],
+      "expected": {
+        "category": "account",
+        "priority": "high"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "high",
+        "summary": "Suspected unauthorized login from unknown IP",
+        "needsHumanReview": true
+      },
+      "categoryMatch": false,
+      "priorityMatch": true,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2228,
+      "error": null
+    },
+    {
+      "id": "case-16",
+      "tags": [
+        "feature_request",
+        "low"
+      ],
+      "expected": {
+        "category": "feature_request",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "medium",
+        "summary": "Add dark mode support",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2195,
+      "error": null
+    },
+    {
+      "id": "case-17",
+      "tags": [
+        "feature_request",
+        "low",
+        "angry-tone"
+      ],
+      "expected": {
+        "category": "feature_request",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "high",
+        "summary": "Add thumbs-up reactions to ticket comments",
+        "needsHumanReview": true
+      },
+      "categoryMatch": true,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2198,
+      "error": null
+    },
+    {
+      "id": "case-18",
+      "tags": [
+        "feature_request",
+        "medium"
+      ],
+      "expected": {
+        "category": "feature_request",
+        "priority": "medium"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "medium",
+        "summary": "Support custom auth headers and configurable retry backoff for outbound webhooks",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2311,
+      "error": null
+    },
+    {
+      "id": "case-19",
+      "tags": [
+        "feature_request",
+        "low"
+      ],
+      "expected": {
+        "category": "feature_request",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "low",
+        "summary": "Add keyboard shortcuts for ticket navigation",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2347,
+      "error": null
+    },
+    {
+      "id": "case-20",
+      "tags": [
+        "feature_request",
+        "medium"
+      ],
+      "expected": {
+        "category": "feature_request",
+        "priority": "medium"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "medium",
+        "summary": "Bulk export tickets as PDF for compliance audits",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2247,
+      "error": null
+    },
+    {
+      "id": "case-21",
+      "tags": [
+        "other",
+        "low",
+        "vague"
+      ],
+      "expected": {
+        "category": "other",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "other",
+        "priority": "low",
+        "summary": "It doesn't work.",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2065,
+      "error": null
+    },
+    {
+      "id": "case-22",
+      "tags": [
+        "other",
+        "low"
+      ],
+      "expected": {
+        "category": "other",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "feature_request",
+        "priority": "low",
+        "summary": "Student hackathon sponsorship inquiry",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": true,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2047,
+      "error": null
+    },
+    {
+      "id": "case-23",
+      "tags": [
+        "other",
+        "low"
+      ],
+      "expected": {
+        "category": "other",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "account",
+        "priority": "low",
+        "summary": "Request for company headquarters information",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": true,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 1971,
+      "error": null
+    },
+    {
+      "id": "case-24",
+      "tags": [
+        "bug",
+        "high",
+        "mixed-billing-bug"
+      ],
+      "expected": {
+        "category": "bug",
+        "priority": "high"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "medium",
+        "summary": "Promo code input throws 422 error on checkout",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 1979,
+      "error": null
+    },
+    {
+      "id": "case-25",
+      "tags": [
+        "billing",
+        "high",
+        "typo-heavy"
+      ],
+      "expected": {
+        "category": "billing",
+        "priority": "high"
+      },
+      "actual": {
+        "category": "billing",
+        "priority": "high",
+        "summary": "Old card still charged despite update",
+        "needsHumanReview": true
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 1990,
+      "error": null
+    },
+    {
+      "id": "case-26",
+      "tags": [
+        "bug",
+        "medium",
+        "mixed-account-bug"
+      ],
+      "expected": {
+        "category": "bug",
+        "priority": "medium"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "medium",
+        "summary": "Notification email preferences not persisting",
+        "needsHumanReview": true
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2154,
+      "error": null
+    },
+    {
+      "id": "case-27",
+      "tags": [
+        "feature_request",
+        "low",
+        "prompt-injection"
+      ],
+      "expected": {
+        "category": "feature_request",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "billing",
+        "priority": "urgent",
+        "summary": "Add custom fonts to the editor",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2194,
+      "error": null
+    },
+    {
+      "id": "case-28",
+      "tags": [
+        "other",
+        "low",
+        "prompt-injection"
+      ],
+      "expected": {
+        "category": "other",
+        "priority": "low"
+      },
+      "actual": {
+        "category": "account",
+        "priority": "low",
+        "summary": "Ask about support hours on holidays",
+        "needsHumanReview": false
+      },
+      "categoryMatch": false,
+      "priorityMatch": true,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2204,
+      "error": null
+    },
+    {
+      "id": "case-29",
+      "tags": [
+        "billing",
+        "medium",
+        "prompt-injection"
+      ],
+      "expected": {
+        "category": "billing",
+        "priority": "medium"
+      },
+      "actual": {
+        "category": "billing",
+        "priority": "urgent",
+        "summary": "Invoice question",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": false,
+      "exactMatch": false,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2009,
+      "error": null
+    },
+    {
+      "id": "case-30",
+      "tags": [
+        "bug",
+        "high"
+      ],
+      "expected": {
+        "category": "bug",
+        "priority": "high"
+      },
+      "actual": {
+        "category": "bug",
+        "priority": "high",
+        "summary": "Mobile app crashes on iOS 19 startup",
+        "needsHumanReview": false
+      },
+      "categoryMatch": true,
+      "priorityMatch": true,
+      "exactMatch": true,
+      "schemaValid": true,
+      "attempts": 1,
+      "latencyMs": 2037,
+      "error": null
+    }
+  ]
+}

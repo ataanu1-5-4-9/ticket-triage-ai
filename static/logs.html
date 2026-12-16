@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Run Logs - Support Ticket Triage AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>AI Run Logs</h1>
+          <p class="subtitle">Full prompt, raw response, latency, and fallback trace per triage call</p>
+        </div>
+        <div class="header-right">
+          <nav class="nav-links">
+            <a href="/" class="nav-link">Tickets</a>
+            <a href="/logs" class="nav-link active">AI Run Logs</a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Runs</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Success Rate</div>
+          <div class="stat-value" id="stat-success">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Latency</div>
+          <div class="stat-value" id="stat-latency">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Retries Used</div>
+          <div class="stat-value" id="stat-retries">0</div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters" role="group" aria-label="Filter runs by outcome">
+          <button class="filter-btn active" data-success="">All</button>
+          <button class="filter-btn" data-success="true">Success</button>
+          <button class="filter-btn" data-success="false">Fallback / Failed</button>
+        </div>
+        <button class="btn" id="refresh-btn">Refresh</button>
+      </section>
+
+      <section class="logs-table-wrap">
+        <table class="logs-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Ticket</th>
+              <th>Prompt</th>
+              <th>Model</th>
+              <th>Outcome</th>
+              <th>Attempts</th>
+              <th>Latency</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody id="runs-tbody"></tbody>
+        </table>
+      </section>
+
+      <section id="run-detail" class="card hidden">
+        <h2 id="detail-title">Run Detail</h2>
+        <div id="detail-error-wrap" class="trace-block hidden">
+          <h3>Error</h3>
+          <pre class="trace-pre" id="detail-error"></pre>
+        </div>
+        <div class="trace-block">
+          <h3>System Prompt</h3>
+          <pre class="trace-pre" id="detail-system"></pre>
+        </div>
+        <div class="trace-block">
+          <h3>User Prompt</h3>
+          <pre class="trace-pre" id="detail-user"></pre>
+        </div>
+        <div class="trace-block">
+          <h3>Raw Model Response</h3>
+          <pre class="trace-pre" id="detail-raw"></pre>
+        </div>
+        <div class="trace-block">
+          <h3>Parsed Output</h3>
+          <pre class="trace-pre" id="detail-parsed"></pre>
+        </div>
+      </section>
+    </div>
+
+    <script src="/logs.js"></script>
+  </body>
+</html>

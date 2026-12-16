@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Ticket Triage AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Support Ticket Triage AI</h1>
+        </div>
+        <div class="header-right">
+          <nav class="nav-links">
+            <a href="/" class="nav-link active">Tickets</a>
+            <a href="/logs" class="nav-link">AI Run Logs</a>
+          </nav>
+          <span class="pill" id="ticket-count">0 tickets</span>
+        </div>
+      </header>
+
+      <div id="alert-box" class="alert hidden" role="status"></div>
+
+      <section class="card">
+        <h2>New Support Ticket</h2>
+        <form id="ticket-form" class="form">
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              maxlength="200"
+              placeholder="e.g., Charged twice on my Visa"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="body">Description</label>
+            <textarea
+              id="body"
+              name="body"
+              rows="3"
+              maxlength="5000"
+              placeholder="Describe the customer's issue..."
+              required
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Create Ticket</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters" role="group" aria-label="Filter by status">
+          <button class="filter-btn active" data-status="">All</button>
+          <button class="filter-btn" data-status="open">Open</button>
+          <button class="filter-btn" data-status="in_progress">In Progress</button>
+          <button class="filter-btn" data-status="resolved">Resolved</button>
+        </div>
+      </section>
+
+      <section id="tickets-list" class="tickets-list"></section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
