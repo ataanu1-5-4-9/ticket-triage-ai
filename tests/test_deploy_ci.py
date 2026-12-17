@@ -53,7 +53,7 @@ class ProviderAndCiTests(unittest.TestCase):
 
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=True):
             self.assertEqual(get_llm_provider(), "gemini")
-            self.assertEqual(get_default_model(), "gemini-2.5-flash")
+            self.assertEqual(get_default_model(), "gemini-3.5-flash-lite")
 
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "LLM_PROVIDER": "ollama"}, clear=True):
             self.assertEqual(get_llm_provider(), "ollama")
@@ -80,12 +80,12 @@ class ProviderAndCiTests(unittest.TestCase):
         )
         with patch.dict(os.environ, {"GEMINI_API_KEY": "secret-key"}, clear=True):
             with patch("urllib.request.urlopen", return_value=fake_resp) as mock_open:
-                text = call_gemini_chat("gemini-2.5-flash", "SYS", "USR", timeout_s=5.0)
+                text = call_gemini_chat("gemini-3.5-flash-lite", "SYS", "USR", timeout_s=5.0)
 
         self.assertIn("Duplicate charge reported.", text)
         req_obj = mock_open.call_args[0][0]
         self.assertEqual(req_obj.headers["X-goog-api-key"], "secret-key")
-        self.assertIn("gemini-2.5-flash:generateContent", req_obj.full_url)
+        self.assertIn("gemini-3.5-flash-lite:generateContent", req_obj.full_url)
 
     def test_rate_limiter_and_http_429(self) -> None:
         limiter = RateLimiter(max_requests=2, window_s=60.0)

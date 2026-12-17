@@ -24,7 +24,7 @@ Full-stack support ticket CRUD application with AI auto-triage (local Ollama or 
 | `TICKETS_DB_PATH` | `data/tickets.db` | SQLite file path (mount `/data/tickets.db` in cloud) |
 | `LLM_PROVIDER` | auto (`gemini` if key set, else `ollama`) | `ollama` or `gemini` |
 | `OLLAMA_MODEL` / `OLLAMA_URL` | `llama3.2` / `http://127.0.0.1:11434` | Local Ollama settings |
-| `GEMINI_MODEL` / `GEMINI_API_KEY` | `gemini-2.5-flash` / unset | Hosted Gemini settings |
+| `GEMINI_MODEL` / `GEMINI_API_KEY` | `gemini-3.5-flash-lite` / unset | Hosted Gemini settings |
 | `RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_S` | `30` / `60` | Max triage requests per IP per window (`0` disables) |
 
 ## Run Locally

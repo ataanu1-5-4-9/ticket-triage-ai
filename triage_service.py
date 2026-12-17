@@ -12,7 +12,7 @@ from triage_schema import TRIAGE_JSON_SCHEMA, TriageValidationError, validate_tr
 
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434"
 DEFAULT_OLLAMA_MODEL = "llama3.2"
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 LlmCaller = Callable[[str, str, str, float], str]
 
